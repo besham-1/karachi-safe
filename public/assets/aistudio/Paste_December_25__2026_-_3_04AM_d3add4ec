@@ -1,0 +1,1105 @@
+# SAFECITY – SAFER STREETS
+## COMPLETE FULL-STACK FAMILY SAFETY & EMERGENCY RESPONSE PLATFORM
+### Location: Karachi, Pakistan
+
+IMPORTANT: You are a senior full-stack developer, software architect, UI/UX designer, database engineer, and security specialist.
+
+Your task is to build a complete, professional, functional, real-world emergency assistance and family safety platform called:
+
+**SafeCity – Safer Streets**
+
+This is a serious student technology competition project. The objective is to develop a platform that can help families, children, women, and citizens of Karachi during emergencies.
+
+Build a complete interconnected application, NOT just a landing page or static UI prototype.
+
+Every major feature must have proper frontend functionality, database integration, authentication, validation, and appropriate error handling.
+
+Use the provided SafeCity reference image as the main visual inspiration.
+
+The entire application must be designed around Karachi, Pakistan, but its architecture should support expansion to other cities in the future.
+
+==================================================
+# PART 1 – TECHNOLOGY STACK
+==================================================
+
+Use the following technologies:
+
+Frontend:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Shadcn UI
+- Lucide React Icons
+
+Backend:
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Supabase Realtime
+- Supabase Storage
+- Secure database functions
+
+Maps:
+- Leaflet
+- OpenStreetMap
+- OpenStreetMap-compatible routing services
+
+Deployment:
+- GitHub
+- Vercel
+
+Application:
+- Responsive Web Application
+- Progressive Web App (PWA)
+- Mobile-first design
+- Desktop and tablet support
+
+Do not use unnecessary paid APIs when free alternatives are available.
+
+Never expose secret keys or Supabase service-role keys in frontend code.
+
+==================================================
+# PART 2 – BRAND IDENTITY AND DESIGN
+==================================================
+
+Application name:
+SafeCity – Safer Streets
+
+Tagline:
+Your Family. Your Safety. Your City.
+
+Create a premium, modern, futuristic, professional safety application.
+
+Use the uploaded reference image for visual direction.
+
+Color palette:
+
+Primary Mint Green: #A8F5CF
+Emerald Green: #16A36A
+Dark Green: #0B3D2E
+Emergency Red: #E53950
+Background: #F5F7F6
+White: #FFFFFF
+Dark Text: #17221D
+
+Design requirements:
+- Modern rounded cards
+- Soft shadows
+- Smooth animations
+- Premium typography
+- Beautiful icons
+- Clean navigation
+- Large emergency buttons
+- Professional maps
+- Accessible text sizes
+- Clear loading indicators
+- Error messages
+- Empty states
+
+The SOS button must be extremely visible.
+
+Use consistent branding across all pages.
+
+Create a polished splash screen with SafeCity branding.
+
+==================================================
+# PART 3 – FIRST SCREEN AND ACCOUNT SELECTION
+==================================================
+
+When the application opens for a new user, display a welcome screen.
+
+Title:
+Welcome to SafeCity
+
+Subtitle:
+Your Family. Your Safety. One Connected Karachi.
+
+Show two large account selection cards:
+
+1. PARENT
+
+Description:
+Create your family safety network.
+
+Features:
+- Register as a parent.
+- Create a family.
+- Receive a unique Family Code.
+- Connect multiple children.
+- Receive family SOS alerts.
+- View authorized family locations.
+
+2. CHILD
+
+Description:
+Join your family safety network.
+
+Features:
+- Join an existing family.
+- Enter your parent's Family Code.
+- Connect with your parent.
+- Send emergency alerts.
+- Receive family emergency notifications.
+
+Add Login and Help options.
+
+Make the Parent and Child selection clear and visually attractive.
+
+IMPORTANT:
+The Parent and Child account types must be permanently associated with their authenticated profiles.
+
+==================================================
+# PART 4 – PARENT REGISTRATION AND FAMILY CODE
+==================================================
+
+When a new user selects PARENT, open the Parent Registration page.
+
+Registration fields:
+
+- Full Name
+- Email Address
+- Phone Number
+- Password
+- Confirm Password
+- City
+- Profile Picture (optional)
+
+Use Supabase Authentication.
+
+After successful registration:
+
+1. Create the parent profile.
+2. Automatically create a family record.
+3. Generate a unique random Family Code.
+4. Associate the parent with that family.
+5. Save the code in the database.
+6. Display the parent's Family Dashboard.
+
+Example Family Code:
+
+SAFE-KHI-7X92Q
+
+This is an illustrative example. Generate a unique, secure code for every family.
+
+Each family must have only one primary parent account in the initial version.
+
+The parent must receive the Family Code immediately after first registration.
+
+Create a beautiful success page:
+
+Title:
+Your Family Has Been Created!
+
+Display:
+
+- Parent Name
+- Family Code
+- Copy Code button
+- Share Code button
+- Number of connected children
+
+Message:
+
+"Share your unique Family Code with your children so they can securely join your family safety network."
+
+The Family Code must remain permanent across future logins.
+
+Do not generate a new Family Code every time a parent logs in.
+
+Allow secure code regeneration only when explicitly requested by the parent, with confirmation and proper invalidation of the previous code.
+
+==================================================
+# PART 5 – CHILD REGISTRATION AND FAMILY CONNECTION
+==================================================
+
+When a new user selects CHILD:
+
+Display:
+
+Title:
+Connect With Your Parent
+
+Subtitle:
+Enter the unique Family Code shared by your parent.
+
+Input:
+Parent Family Code
+
+Button:
+VERIFY FAMILY CODE
+
+After the child enters the code:
+
+1. Validate it securely against Supabase.
+2. Find the correct family.
+3. Show a limited parent identity preview.
+4. Ask the child to confirm the family.
+5. Open Child Registration.
+
+Child registration fields:
+
+- Full Name
+- Email
+- Phone Number
+- Password
+- Confirm Password
+- Profile Picture (optional)
+
+After registration:
+
+- Create child authentication account.
+- Create child profile.
+- Link child to the correct family.
+- Save the family relationship.
+- Display successful connection.
+
+Success message:
+
+"Congratulations! You are now connected to your family on SafeCity."
+
+IMPORTANT FAMILY RULES:
+
+- One parent can connect multiple children.
+- There must be no artificial one-child limit.
+- All children entering the same valid Family Code must join the same family.
+- Every child must have an individual account.
+- One child must not be able to access another family's information.
+- Prevent unauthorized family switching.
+- Require secure parent authorization for unlinking.
+- Prevent a child from manually changing family_id.
+- Verify Family Code on the backend, not only in the frontend.
+
+==================================================
+# PART 6 – PARENT DASHBOARD
+==================================================
+
+Create a dedicated Parent Dashboard.
+
+Display:
+
+- Parent profile
+- Family Code
+- Copy Code button
+- Share Code button
+- Total children
+- Connected family members
+- Active emergencies
+- Emergency history
+- Family safety map
+- Notifications
+- Emergency service shortcuts
+
+Each child card should display:
+
+- Profile picture
+- Child name
+- Connection status
+- Last shared location
+- Last location update time
+- Current emergency status
+
+Parent actions:
+
+- View children
+- View authorized live locations
+- Receive child SOS alerts
+- Acknowledge emergencies
+- Communicate with children
+- View emergency history
+- Remove a child after confirmation
+- Manage family settings
+- Manage location-sharing permissions
+
+==================================================
+# PART 7 – CHILD DASHBOARD
+==================================================
+
+Create a separate Child Dashboard.
+
+Display:
+
+- Child profile
+- Connected parent
+- Family Code status
+- Family members
+- Main SOS button
+- Family emergency notifications
+- Emergency chat
+- Nearby emergency services
+- Community safety map
+
+Child actions:
+
+- Send SOS to parent
+- Receive parent emergency alerts
+- View authorized family information
+- Share location with permission
+- Communicate with family
+- Report an incident
+- Access police and ambulance information
+
+==================================================
+# PART 8 – TWO-WAY FAMILY SOS SYSTEM
+==================================================
+
+This is the most important feature.
+
+Both parent and child accounts must have independent SOS buttons.
+
+SCENARIO A: CHILD ACTIVATES SOS
+
+When a child activates SOS:
+
+1. Request location permission.
+2. Retrieve available GPS coordinates.
+3. Create an emergency record in Supabase.
+4. Save child ID.
+5. Save family ID.
+6. Save timestamp.
+7. Save location.
+8. Set emergency status to Active.
+9. Notify the parent and authorized family members.
+10. Display alert on Parent Dashboard.
+11. Update emergency information through Supabase Realtime.
+12. Allow authorized family members to acknowledge the alert.
+13. Allow location updates while the app is active and permission is granted.
+
+Parent notification:
+
+EMERGENCY ALERT!
+
+"Your child [Child Name] needs help!"
+
+Display:
+
+- Child name
+- Location
+- Emergency time
+- Emergency ID
+- View Location
+- Acknowledge Emergency
+
+SCENARIO B: PARENT ACTIVATES SOS
+
+When the parent activates SOS:
+
+1. Create emergency record.
+2. Get available parent location.
+3. Identify all connected children.
+4. Notify all authorized children.
+5. Show the emergency on their dashboards.
+6. Display parent's location.
+7. Allow children to acknowledge.
+
+Child notification:
+
+FAMILY EMERGENCY!
+
+"Your parent [Parent Name] needs help!"
+
+SCENARIO C: FAMILY RESPONSE
+
+When any family member acknowledges:
+
+- Update the emergency status.
+- Show who acknowledged.
+- Notify other authorized family members.
+- Maintain emergency history.
+
+Emergency statuses:
+
+- Active
+- Acknowledged
+- Responding
+- Resolved
+- Cancelled
+
+Include an emergency countdown/confirmation interface to reduce accidental activation.
+
+Create TEST SOS mode for competition demonstrations.
+
+Test SOS must never send real emergency notifications.
+
+IMPORTANT:
+Do not claim that an ambulance or police vehicle has been dispatched unless an official dispatch integration confirms it.
+
+==================================================
+# PART 9 – LIVE FAMILY LOCATION TRACKING
+==================================================
+
+Create an authorized family location-sharing system.
+
+Features:
+
+- Parent can view children's shared locations.
+- Children can view parent's shared location when permitted.
+- Display family members on the map.
+- Display last updated location.
+- Display timestamps.
+- Allow location sharing to be enabled or disabled.
+- Update location periodically while the application is active.
+- Stop sharing when permission is revoked.
+
+Use browser geolocation.
+
+Do not secretly track anyone.
+
+Do not claim continuous background tracking in a browser application.
+
+Only authorized family members can view private family locations.
+
+==================================================
+# PART 10 – COMPLETE KARACHI EMERGENCY NETWORK
+==================================================
+
+The platform must support citizens throughout Karachi.
+
+Create an area selection system.
+
+Include Karachi areas such as:
+
+- Gulshan-e-Iqbal
+- Gulistan-e-Johar
+- Clifton
+- DHA
+- Saddar
+- North Nazimabad
+- Nazimabad
+- Korangi
+- Malir
+- Shah Faisal Colony
+- PECHS
+- Orangi Town
+- Lyari
+- Landhi
+- New Karachi
+- Other Karachi areas
+
+Allow users to choose their area and current location.
+
+Do not restrict public emergency features to a specific family.
+
+Every authenticated user should be able to access the public emergency directory and community safety features.
+
+Create an interactive city-wide safety map.
+
+Display:
+
+- Publicly available emergency services
+- Hospitals
+- Police stations
+- Ambulance services
+- Fire stations
+- Pharmacies
+- Blood banks
+- Reported incidents
+- Verified incidents
+- Community safety information
+
+Use actual available OpenStreetMap data where possible.
+
+Do not fabricate business names, emergency contacts, or geographic locations.
+
+==================================================
+# PART 11 – POLICE, AMBULANCE AND HOSPITAL FINDER
+==================================================
+
+Create a Nearby Emergency Finder.
+
+Features:
+
+1. Nearby Hospitals
+2. Police Stations
+3. Ambulance Services
+4. Fire Brigade
+5. Pharmacies
+6. Blood Banks
+
+Each service card should display:
+
+- Name
+- Address
+- Distance
+- Available verified phone number
+- Location
+- Directions button
+- Call button
+
+Use real geographic information where available.
+
+Allow users to filter by category and search nearby services.
+
+All parent and child accounts must be able to access this feature without requiring a Family Code.
+
+Clearly indicate unavailable or unverified contact information.
+
+==================================================
+# PART 12 – ACCIDENT REPORTING
+==================================================
+
+Create a complete Accident Reporting module.
+
+Form fields:
+
+- Accident category
+- Description
+- Upload photo
+- Current location
+- Latitude
+- Longitude
+- Date
+- Optional contact details
+
+Features:
+
+- Take or upload photo.
+- Capture location with permission.
+- Submit accident report.
+- Save report to Supabase.
+- Display report status.
+- Show approved incidents on community map.
+
+Statuses:
+
+- Pending
+- Verified
+- Rejected
+- Resolved
+
+Store uploaded photographs in Supabase Storage.
+
+==================================================
+# PART 13 – ANONYMOUS CRIME REPORTING
+==================================================
+
+Allow users to report suspicious activity and crimes.
+
+Categories:
+
+- Robbery
+- Harassment
+- Suspicious activity
+- Theft
+- Violence
+- Other
+
+Allow anonymous public reporting.
+
+Do not expose reporter identity publicly.
+
+Store private reporter details securely where needed for moderation and abuse prevention.
+
+Reports must be reviewed before being treated as verified incidents.
+
+==================================================
+# PART 14 – WOMEN SAFETY MODE
+==================================================
+
+Create a dedicated Women Safety Mode.
+
+Features:
+
+- Quick SOS
+- Trusted contacts
+- Family alerts
+- Emergency location sharing
+- Fake call
+- Emergency chat
+- Quick access to police information
+- Nearby emergency services
+
+Make the interface simple and fast to operate.
+
+Do not publicly expose sensitive user information.
+
+==================================================
+# PART 15 – FAKE CALL FEATURE
+==================================================
+
+Create a realistic simulated incoming call screen.
+
+Allow:
+
+- Custom caller name
+- Custom caller number
+- Choose delay
+- Start simulated call
+- Accept simulated call
+- End simulated call
+
+Display a modern phone call interface.
+
+This is a simulated call only, not a real telephone connection.
+
+==================================================
+# PART 16 – VOICE SOS
+==================================================
+
+Create a voice-activated SOS feature.
+
+Use browser Speech Recognition where supported.
+
+Allow users to configure an emergency phrase.
+
+When detected:
+
+1. Show confirmation prompt.
+2. Ask user to confirm SOS.
+3. Activate the emergency workflow after confirmation.
+4. Display success or error state.
+
+Show fallback when speech recognition is unsupported.
+
+Do not secretly record or upload audio.
+
+==================================================
+# PART 17 – SAFE ROUTE NAVIGATION
+==================================================
+
+Create a route planning module.
+
+Users can enter:
+
+- Starting location
+- Destination
+
+Display:
+
+- Available routes
+- Distance
+- Estimated travel duration
+- Route map
+- Reported incidents near the route
+- Community safety warnings
+
+Warn users about available reported incidents.
+
+Do not guarantee that a route is safe.
+
+Clearly distinguish verified reports from unverified reports.
+
+==================================================
+# PART 18 – BLOOD DONOR FINDER
+==================================================
+
+Create a blood donor registration and search system.
+
+Donor registration fields:
+
+- Full name
+- Blood group
+- City
+- Area
+- Contact number
+- Availability
+- Last donation date
+
+Blood groups:
+
+- A+
+- A-
+- B+
+- B-
+- AB+
+- AB-
+- O+
+- O-
+
+Search donors using:
+
+- Blood group
+- City
+- Area
+- Availability
+
+Protect donor contact information.
+
+Only display contact details through an authorized consent-based process.
+
+==================================================
+# PART 19 – EMERGENCY CHAT
+==================================================
+
+Create a real-time family communication system.
+
+Features:
+
+- Parent-child chat
+- Family conversations
+- Emergency-specific conversations
+- Message timestamps
+- Sender information
+- Read status
+- New message indicators
+
+Use Supabase Realtime.
+
+Only authorized conversation members may access messages.
+
+==================================================
+# PART 20 – EMERGENCY DASHBOARD FOR ADMIN
+==================================================
+
+Create a separate professional Admin Dashboard.
+
+Admin dashboard must include:
+
+Statistics:
+
+- Total users
+- Parent accounts
+- Child accounts
+- Total families
+- Active emergencies
+- Total incidents
+- Pending reports
+- Verified reports
+- Resolved incidents
+- Registered blood donors
+
+Management:
+
+- Emergency management
+- Incident management
+- User management
+- Family management
+- Emergency service management
+- Blood donor management
+- Community safety map
+- Activity logs
+
+Admin can:
+
+- View emergency details.
+- Update emergency status.
+- Review accident reports.
+- Verify reports.
+- Reject reports.
+- Resolve incidents.
+- Manage public emergency directory.
+
+Use real database statistics, not hardcoded numbers.
+
+Admin access must be restricted through secure backend role authorization.
+
+Normal users must never be able to promote themselves to admin.
+
+==================================================
+# PART 21 – DATABASE ARCHITECTURE
+==================================================
+
+Use Supabase PostgreSQL.
+
+Create these tables with appropriate UUID primary keys, foreign keys, indexes, constraints, and timestamps.
+
+1. profiles
+2. families
+3. family_members
+4. family_invitations
+5. emergency_contacts
+6. emergencies
+7. emergency_locations
+8. family_locations
+9. emergency_notifications
+10. incidents
+11. incident_media
+12. emergency_services
+13. blood_donors
+14. conversations
+15. conversation_members
+16. messages
+17. activity_logs
+18. user_notifications
+
+Database requirements:
+
+- Unique Family Code.
+- Parent-family relationship.
+- Multiple children per family.
+- Individual user authentication.
+- Secure emergency records.
+- Private family information.
+- Authorized location sharing.
+- Role-based access.
+- Correct foreign key relationships.
+- Row Level Security policies.
+- Secure storage policies.
+- Appropriate Realtime configuration.
+
+Use secure backend operations for Family Code verification and child linking.
+
+Do not allow arbitrary users to modify family ownership.
+
+==================================================
+# PART 22 – SECURITY AND PRIVACY
+==================================================
+
+Implement:
+
+- Supabase Authentication
+- Secure password handling
+- Row Level Security
+- Role-based permissions
+- Family-level access restrictions
+- Location privacy
+- Private image storage
+- Form validation
+- Input sanitization
+- Secure family code verification
+- Rate limiting where supported
+- Secure admin access
+- Proper error handling
+
+A child must only access their own family information.
+
+A parent must only access authorized connected family members.
+
+Public incident information must not expose private personal data.
+
+Never expose secret credentials in client-side code.
+
+==================================================
+# PART 23 – APPLICATION PAGES
+==================================================
+
+Create these pages:
+
+PUBLIC PAGES:
+1. Landing Page
+2. Welcome Screen
+3. Parent/Child Selection
+4. Login
+5. Signup
+6. Forgot Password
+
+PARENT PAGES:
+7. Parent Registration
+8. Family Code Generation
+9. Parent Dashboard
+10. Family Members
+11. Family Location Map
+12. Parent SOS
+13. Emergency History
+14. Family Chat
+15. Family Settings
+
+CHILD PAGES:
+16. Family Code Entry
+17. Family Code Verification
+18. Child Registration
+19. Child Dashboard
+20. Child SOS
+21. Family Notifications
+22. Child Profile
+
+COMMON PAGES:
+23. Community Safety Map
+24. Accident Reporting
+25. Crime Reporting
+26. Nearby Emergency Finder
+27. Safe Route Navigation
+28. Women Safety Mode
+29. Fake Call
+30. Voice SOS
+31. Blood Donor Finder
+32. Emergency Chat
+33. Profile Settings
+
+ADMIN PAGES:
+34. Admin Dashboard
+35. Emergency Management
+36. Incident Management
+37. User Management
+38. Family Management
+39. Service Directory Management
+40. Analytics
+41. Activity Logs
+
+==================================================
+# PART 24 – DEMO MODE FOR COMPETITION
+==================================================
+
+Create a clearly labeled Demo Mode.
+
+The purpose is to demonstrate the full platform without triggering actual emergency responses.
+
+Create fictional sample data:
+
+- Sample parent accounts
+- Sample child accounts
+- Sample family relationships
+- Sample Family Codes
+- Sample emergencies
+- Sample incident reports
+- Sample hospitals
+- Sample blood donors
+- Sample messages
+
+All fictional information must be labeled DEMO.
+
+Create the following test scenario:
+
+Parent:
+Ahmed
+
+Family Code:
+SAFE-KHI-7X92Q
+
+Children:
+Ali
+Sara
+Hamza
+
+TEST WORKFLOW:
+
+1. Register Ahmed as Parent.
+2. Generate his Family Code.
+3. Register Ali as Child.
+4. Connect Ali using the Family Code.
+5. Register Sara as Child.
+6. Connect Sara using the SAME Family Code.
+7. Register Hamza as Child.
+8. Connect Hamza using the SAME Family Code.
+9. Login as Ahmed.
+10. Verify all three children appear in the dashboard.
+11. Activate TEST SOS from Ali's account.
+12. Verify Ahmed receives the emergency alert.
+13. Verify other authorized family members receive the alert.
+14. Activate TEST SOS from Ahmed's account.
+15. Verify Ali, Sara, and Hamza receive the alert.
+16. Acknowledge an emergency.
+17. Update its status.
+18. Verify that updates appear in real time.
+
+Do not send actual emergency SMS or contact authorities during demo testing.
+
+==================================================
+# PART 25 – USER EXPERIENCE AND NAVIGATION
+==================================================
+
+Create different navigation systems for:
+
+- Parent
+- Child
+- Admin
+
+Mobile bottom navigation:
+
+- Home
+- Map
+- Emergency
+- Family
+- Profile
+
+Ensure the emergency button is always easily accessible.
+
+Use clear icons and understandable labels.
+
+Prevent confusing navigation.
+
+==================================================
+# PART 26 – FINAL TESTING AND QUALITY ASSURANCE
+==================================================
+
+After development:
+
+1. Test registration.
+2. Test login and logout.
+3. Test parent Family Code generation.
+4. Test child Family Code verification.
+5. Test multiple children joining one family.
+6. Test two-way SOS.
+7. Test emergency database records.
+8. Test authorized location sharing.
+9. Test family Realtime notifications.
+10. Test accident photo upload.
+11. Test incident reporting.
+12. Test map functionality.
+13. Test nearby emergency services.
+14. Test family chat.
+15. Test admin permissions.
+16. Test admin incident status updates.
+17. Test mobile responsiveness.
+18. Test error handling.
+19. Test loading states.
+20. Test database access restrictions.
+
+Fix all errors found.
+
+Do not remove working functionality when modifying other modules.
+
+Do not create buttons that have no working action.
+
+Do not use hardcoded live statistics.
+
+Do not claim unsupported integrations are functional.
+
+==================================================
+# PART 27 – DEVELOPMENT PRIORITIES
+==================================================
+
+Because this project has a limited development timeline, use this implementation order:
+
+PRIORITY 1:
+- Professional design
+- Parent/Child selection
+- Parent registration
+- Unique Family Code
+- Child registration
+- Multiple child linking
+- Supabase database
+
+PRIORITY 2:
+- Two-way SOS
+- Family notifications
+- Family dashboard
+- Location sharing
+
+PRIORITY 3:
+- Incident reporting
+- Map
+- Nearby emergency services
+- Admin dashboard
+
+PRIORITY 4:
+- Women Safety Mode
+- Fake Call
+- Voice SOS
+- Blood Donor Finder
+- Emergency Chat
+- Safe Routes
+
+First ensure the complete core family emergency workflow works correctly.
+
+Then implement and connect the remaining features.
+
+If an external API or service requires credentials, clearly identify the required configuration and provide an honest working fallback.
+
+==================================================
+# FINAL INSTRUCTION
+==================================================
+
+Build SafeCity – Safer Streets as a complete, interconnected, professional emergency assistance and family safety ecosystem for Karachi.
+
+The most important concept is:
+
+ONE PARENT → ONE UNIQUE FAMILY CODE → MULTIPLE CHILDREN → ONE CONNECTED FAMILY SAFETY NETWORK.
+
+Both parents and children must be able to send SOS alerts.
+
+All connected family members must receive authorized emergency notifications.
+
+Every registered user must also be able to access the public Karachi emergency network, including police information, ambulance information, hospitals, incident reporting, and community safety features.
+
+The family system and city-wide public emergency system must work together without exposing private family information.
+
+Build a real working application with actual Supabase integration, proper authentication, secure database policies, functional features, and a beautiful mobile-first interface.
+
+Do not stop after building the frontend.
+
+Do not create a simple mockup.
+
+Do not create disconnected pages.
+
+Build the complete SafeCity platform, test it, and make it ready for a live student competition demonstration.

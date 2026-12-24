@@ -1,0 +1,6 @@
+{
+  "name": "Karachi SAFE",
+  "description": "Offline emergency protection system with encrypted local GPS recording, SMS SOS fallback, automatic internet recovery sync, parent offline status monitoring, and battery warnings.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
